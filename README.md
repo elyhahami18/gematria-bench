@@ -1,6 +1,6 @@
 # Gematria-Bench (no CoT)
 
-Gematria-Bench asks a language model for the Hebrew gematria of a string of letters and requires the answer to be a single integer, with no chain of thought. Each question combines two skills, translating letters into numbers and adding several terms, and both must happen in a single forward pass. The benchmark therefore measures how much computation a model can do in one step, and it is also a probe for looped (recurrent-depth) models, whose number of passes can be varied. For example, one question asks "What is the gematria of בגזה?", and the only correct reply is `17` (ב=2, ג=3, ז=7, ה=5).
+Gematria-Bench measures how much computation an LLM can perform in a single forward pass (no CoT) via Hebrew [gematria](https://en.wikipedia.org/wiki/Gematria). Given a Hebrew word, the LLM must map its letters to numerical values and sum them, outputting only an integer without chain of thought. For example, "What is the gematria of אבא?" is a length-3 question, since it has three letters, and the correct answer is `4` (א=1, ב=2, א=1, so 1 + 2 + 1). The benchmark also probes looped (recurrent-depth) LLMs by measuring performance as the number of loops increases, which adds computation per step.
 
 ![Overall accuracy](results/figures/overall_accuracy_bar.png)
 
