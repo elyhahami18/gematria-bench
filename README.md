@@ -1,10 +1,12 @@
 # Gematria-Bench (no CoT)
 
-Gematria-Bench asks a language model for the Hebrew gematria of a string of letters and requires the answer to be a single integer, with no chain of thought. Each question combines two skills, translating letters into numbers and adding several terms, and both must happen in a single forward pass. The benchmark therefore measures how much computation a model can do in one step, and it is also a probe for looped (recurrent-depth) models, whose number of passes can be varied.
+Gematria-Bench asks a language model for the Hebrew gematria of a string of letters and requires the answer to be a single integer, with no chain of thought. Each question combines two skills, translating letters into numbers and adding several terms, and both must happen in a single forward pass. The benchmark therefore measures how much computation a model can do in one step, and it is also a probe for looped (recurrent-depth) models, whose number of passes can be varied. For example, one question asks "What is the gematria of בגזה?", and the only correct reply is `17` (ב=2, ג=3, ז=7, ה=5).
+
+![Overall accuracy](results/figures/overall_accuracy_bar.png)
 
 ## Results
 
-1,000 questions, 100 per string length from 1 to 10, one trial per model. Accuracy is the share of replies whose first integer equals the gold sum. Intervals are 95% Wilson CIs.
+1,000 questions, 100 questions per string length (number of Hebrew letters) from 1 to 10, one trial per model. Accuracy is the share of replies whose response equals the actual sum. Intervals are 95% Wilson CIs. L is the length of the Hebrew string; for example, חז is an L2 question (8 + 7 = 15) and זהה is an L3 question (7 + 5 + 5 = 17).
 
 | Model | Setup | Overall accuracy | L1 | L2 | L3 | L4 | L5 | L6–10 |
 |---|---|---|---|---|---|---|---|---|
@@ -20,9 +22,6 @@ Gematria-Bench asks a language model for the Hebrew gematria of a string of lett
 | TML-d24-varloop-research, 7 loops | local, H100, bf16 | 8.3% [6.7, 10.2] | 69 | 12 | 2 | 0 | 0 | 0 |
 | TML-d24-varloop-research, 8 loops | local, H100, bf16 | 7.9% [6.4, 9.7] | 62 | 13 | 2 | 2 | 0 | 0 |
 
-L1–L5 are correct answers out of 100. TML-d24-varloop-research is Thinking Machines' variable-loop research checkpoint. It is not the Inkling 2 Mini model served through the API, so its scores are not directly comparable to the Inkling 2 Mini row. Accuracy rises from 1 to 3 loops (paired McNemar p < 0.0001) and then drifts slightly down (3 vs 8 loops, p = 0.016). Most of the change is in single-letter recall at length 1. An empty-thinking-block header variant at 3 loops scores 11.3%.
-
-![Overall accuracy](results/figures/overall_accuracy_bar.png)
 ![Accuracy vs string length](results/figures/accuracy_by_length_line.png)
 ![Accuracy vs loop count](results/figures/loops_accuracy_bar.png)
 
