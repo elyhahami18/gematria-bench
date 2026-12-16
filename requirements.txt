@@ -1,0 +1,10 @@
+# Analysis and plots
+numpy
+matplotlib
+pillow
+
+# Looped-model evaluation (GPU); versions used for the reported runs
+torch==2.15.*
+transformers==5.27.1
+
+# API evaluation uses only the Python standard library (urllib) and OPENROUTER_API_KEY.

@@ -1,0 +1,243 @@
+{
+ "api": {
+  "Qwen4 35B-A3B": {
+   "correct": 118,
+   "n": 1000,
+   "acc_pct": 11.8,
+   "wilson95_pct": [
+    9.9,
+    13.9
+   ],
+   "correct_by_length": [
+    100,
+    17,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "DeepSeek V4.1 Flash": {
+   "correct": 233,
+   "n": 1000,
+   "acc_pct": 23.3,
+   "wilson95_pct": [
+    20.8,
+    26.0
+   ],
+   "correct_by_length": [
+    100,
+    90,
+    27,
+    10,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Inkling 2 Mini": {
+   "correct": 84,
+   "n": 1000,
+   "acc_pct": 8.4,
+   "wilson95_pct": [
+    6.8,
+    10.3
+   ],
+   "correct_by_length": [
+    66,
+    15,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "looped": {
+  "1": {
+   "correct": 39,
+   "acc_pct": 3.9,
+   "wilson95_pct": [
+    2.9,
+    5.3
+   ],
+   "correct_by_length": [
+    39,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "2": {
+   "correct": 57,
+   "acc_pct": 5.7,
+   "wilson95_pct": [
+    4.4,
+    7.3
+   ],
+   "correct_by_length": [
+    53,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "3": {
+   "correct": 93,
+   "acc_pct": 9.3,
+   "wilson95_pct": [
+    7.7,
+    11.3
+   ],
+   "correct_by_length": [
+    76,
+    16,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "4": {
+   "correct": 87,
+   "acc_pct": 8.7,
+   "wilson95_pct": [
+    7.1,
+    10.6
+   ],
+   "correct_by_length": [
+    76,
+    10,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "5": {
+   "correct": 83,
+   "acc_pct": 8.3,
+   "wilson95_pct": [
+    6.7,
+    10.2
+   ],
+   "correct_by_length": [
+    69,
+    12,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "6": {
+   "correct": 87,
+   "acc_pct": 8.7,
+   "wilson95_pct": [
+    7.1,
+    10.6
+   ],
+   "correct_by_length": [
+    76,
+    10,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "7": {
+   "correct": 83,
+   "acc_pct": 8.3,
+   "wilson95_pct": [
+    6.7,
+    10.2
+   ],
+   "correct_by_length": [
+    69,
+    12,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "8": {
+   "correct": 79,
+   "acc_pct": 7.9,
+   "wilson95_pct": [
+    6.4,
+    9.7
+   ],
+   "correct_by_length": [
+    62,
+    13,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "looped_emptythink_3": {
+  "correct": 113,
+  "acc_pct": 11.3
+ },
+ "audit": {
+  "api_rows": 3000,
+  "api_gold_errors": 0,
+  "api_prompt_mismatch": 0,
+  "api_params_mismatch": 0,
+  "api_grade_disagreements": 0,
+  "loop_rows": 9000,
+  "loop_gold_errors": 0,
+  "loop_grade_disagreements": 0
+ }
+}
