@@ -6,7 +6,7 @@ Gematria-Bench measures how much computation an LLM can perform in a single forw
 ![Accuracy vs string length](results/figures/accuracy_by_length_line.png)
 ![Accuracy vs loop count](results/figures/loops_accuracy_bar.png)
 
-DeepSeek V4.1 Flash is the best model, at 23.3% overall, but its accuracy falls off sharply as the string gets longer. It answers every 1-letter question and 90% of 2-letter questions correctly. At length 3 (for example דוד, 4 + 6 + 4 = 14) it drops to 27%, and by length 5 it is down to 6%. At length 7 (for example התאהבות, 819) DeepSeek scores 0%, and so does every other model tested.
+DeepSeek V4.1 Flash is the best model, at 23.3% overall, but as with every model, its accuracy falls off sharply as the string gets longer. Deepseek answers every 1-letter question and 90% of 2-letter questions correctly. At length 3 (for example דוד, 4 + 6 + 4 = 14) it drops to 27%, and by length 5 it is down to 6%. At length 7 (for example התאהבות, 819) DeepSeek scores 0%, and so does every other model tested.
 
 For Thinking Machines' looped model, TML-d24-varloop-research, accuracy climbs from 3.9% at 1 loop to 5.7% at 2 loops and 9.3% at 3 loops, which is the model's default. Every question it gets right with 1 loop it also gets right with 3, and it gains 54 more (paired McNemar p ≈ 1e-16). Past 3 loops, extra passes stop helping, and accuracy plateaus at about 8–9%, slipping slightly to 7.9% at 8 loops (3 vs 8 loops, p = 0.016). Most of the gain comes from single-letter questions, where accuracy rises from 39% at 1 loop to 76% at 3 loops. On longer strings the looped model scores near zero at every loop count.
 
