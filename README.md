@@ -1,8 +1,10 @@
 # Gematria-Bench (no CoT)
 
-Gematria-Bench measures how much computation an LLM can perform in a single forward pass (no CoT) via Hebrew [gematria](https://en.wikipedia.org/wiki/Gematria). Given a Hebrew word, the LLM must map its letters to numerical values and sum them, outputting only an integer without chain of thought. For example, "What is the gematria of אבא?" is a length-3 question, since it has three letters, and the correct answer is `4` (א=1, ב=2, א=1, so 1 + 2 + 1). The benchmark also probes looped (recurrent-depth) LLMs by measuring performance as the number of loops increases, which adds computation per step.
+Gematria-Bench measures how much computation an LLM can perform in a single forward pass (no CoT) via Hebrew [gematria](https://en.wikipedia.org/wiki/Gematria). Given a Hebrew word, the LLM must map its letters to numerical values and sum them, outputting only an integer without chain of thought. For example, "What is the gematria of אבא?" is a length-3 question, since it has three letters, and the correct answer is `4` (א=1, ב=2, א=1, so 1 + 2 + 1). Given CoT or reasoning, every model trivially gets 100%, since this is a simple translate-and-add task. The goal is to measure no-CoT ability, which reflects architectural expressivity (how much computation a model does per step) and has implications for how efficiently models can solve problems. The benchmark also probes looped (recurrent-depth) LLMs by measuring performance as the number of loops increases, which adds computation per step.
 
 ![Overall accuracy](results/figures/overall_accuracy_bar.png)
+![Accuracy vs string length](results/figures/accuracy_by_length_line.png)
+![Accuracy vs loop count](results/figures/loops_accuracy_bar.png)
 
 DeepSeek V4.1 Flash is the best model, at 23.3% overall, but its accuracy falls off sharply as the string gets longer. It answers every 1-letter question and 90% of 2-letter questions correctly. At length 3 (for example דוד, 4 + 6 + 4 = 14) it drops to 27%, and by length 5 it is down to 6%. At length 7 (for example התאהבות, 819) DeepSeek scores 0%, and so does every other model tested.
 
@@ -23,9 +25,6 @@ DeepSeek V4.1 Flash is the best model, at 23.3% overall, but its accuracy falls 
 | TML-d24-varloop-research, 6 loops | local, H100, bf16 | 8.7% [7.1, 10.6] | 76 | 10 | 1 | 0 | 0 | 0 |
 | TML-d24-varloop-research, 7 loops | local, H100, bf16 | 8.3% [6.7, 10.2] | 69 | 12 | 2 | 0 | 0 | 0 |
 | TML-d24-varloop-research, 8 loops | local, H100, bf16 | 7.9% [6.4, 9.7] | 62 | 13 | 2 | 2 | 0 | 0 |
-
-![Accuracy vs string length](results/figures/accuracy_by_length_line.png)
-![Accuracy vs loop count](results/figures/loops_accuracy_bar.png)
 
 Full tables: [results/tables/api_models.md](results/tables/api_models.md), [results/tables/looped_model.md](results/tables/looped_model.md), [results/tables/loop_stats.md](results/tables/loop_stats.md).
 
