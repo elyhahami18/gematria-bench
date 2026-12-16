@@ -4,6 +4,8 @@ Gematria-Bench measures how much computation an LLM can perform in a single forw
 
 ![Overall accuracy](results/figures/overall_accuracy_bar.png)
 
+DeepSeek V4.1 Flash is the best model, at 23.3% overall, but its accuracy falls off sharply as the string gets longer. It answers every 1-letter question and 90% of 2-letter questions correctly. At length 3 (for example דוד, 4 + 6 + 4 = 14) it drops to 27%, and by length 5 it is down to 6%. At length 7 (for example התאהבות, 819) DeepSeek scores 0%, and so does every other model tested.
+
 ## Results
 
 1,000 questions, 100 questions per string length (number of Hebrew letters) from 1 to 10, one trial per model. Accuracy is the share of replies whose response equals the actual sum. Intervals are 95% Wilson CIs. L is the length of the Hebrew string; for example, חז is an L2 question (8 + 7 = 15) and זהה is an L3 question (7 + 5 + 5 = 17).
